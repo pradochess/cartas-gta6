@@ -116,14 +116,15 @@ button,input,select{font:inherit;color:inherit}
 <main class="grid" id="grid"></main>
 <style>
 .face{cursor:zoom-in}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(10,6,12,.86);display:none;align-items:center;justify-content:center;padding:56px 18px 24px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,6,12,.86);display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 18px 24px}
 .lb.open{display:flex}
-.lb .wrap{width:min(420px,88vw)}
+.lb .wrap{width:min(420px,88vw,calc((100vh - 150px)*5/7))}
 .lb .face{cursor:default;filter:none;opacity:1}
 .lb .face.miss{filter:grayscale(1) brightness(.92)}
 .lb .face .mono{font-size:96px}.lb .face .nm{font-size:30px}.lb .face .set{font-size:13px}
 .lb .cap{color:#f6ece6;text-align:center;margin-top:12px;font-weight:600}
-.lb .x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#f6ece6;color:#1e1420;font-size:26px;line-height:1;cursor:pointer}
+.lb{flex-direction:column;gap:14px}
+.lb .x{width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:#e5232f;color:#fff;font-size:30px;line-height:1;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);flex:none}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Carta ampliada"><button class="x" id="lbX" aria-label="Fechar">×</button><div class="wrap" id="lbW"></div></div>
 
